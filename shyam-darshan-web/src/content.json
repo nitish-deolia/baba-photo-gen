@@ -13,8 +13,6 @@
     "studio": "Studio",
     "story": "Story",
     "install": "Install app",
-    "light": "Sunlight mode",
-    "dark": "Dark mode",
     "themeLabel": "Dark mode",
     "languageLabel": "Hindi language",
     "english": "EN",
@@ -107,7 +105,6 @@
     "decode": "That image could not be opened. Try another photo.",
     "selected": "Photo selected. Continue to preview your story.",
     "render": "Could not prepare this story. Please try another photo.",
-    "download": "The download could not be prepared. Please try again.",
     "shareFallback": "Sharing is unavailable here. Your JPEG has been downloaded. Open Instagram and add it to your Story.",
     "shareError": "Sharing could not be opened. Download the JPEG and add it to your Instagram Story."
   },
@@ -220,8 +217,6 @@
         "studio": "स्टूडियो",
         "story": "स्टोरी",
         "install": "ऐप इंस्टॉल करें",
-        "light": "दिवस मोड",
-        "dark": "डार्क मोड",
         "themeLabel": "डार्क मोड",
         "languageLabel": "हिंदी भाषा",
         "english": "EN",
@@ -314,7 +309,6 @@
         "decode": "तस्वीर नहीं खुल सकी। दूसरी तस्वीर चुनें।",
         "selected": "तस्वीर चुनी गई। स्टोरी देखने के लिए आगे बढ़ें।",
         "render": "स्टोरी तैयार नहीं हो सकी। दूसरी तस्वीर चुनें।",
-        "download": "डाउनलोड तैयार नहीं हो सका। फिर कोशिश करें।",
         "shareFallback": "यहाँ शेयर उपलब्ध नहीं है। JPEG डाउनलोड हो गई है। Instagram में इसे अपनी स्टोरी में जोड़ें।",
         "shareError": "शेयर नहीं खुल सका। JPEG डाउनलोड करके Instagram Story में जोड़ें।"
       }

@@ -4,7 +4,6 @@ import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import '@fontsource/anek-devanagari/devanagari-400.css';
 import '@fontsource/anek-devanagari/devanagari-600.css';
-import '@fontsource/anek-devanagari/devanagari-700.css';
 import '@fontsource/noto-sans-devanagari/devanagari-700.css';
 import { LanguageProvider, useLanguage } from './LanguageProvider.jsx';
 import { LanguageToggle } from './LanguageToggle.jsx';

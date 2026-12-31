@@ -67,5 +67,5 @@ def generate(path, size):
 
 if __name__ == '__main__':
     output = Path(__file__).resolve().parents[1] / 'public' / 'icons'
-    for name, size in [('icon-192.png', 192), ('icon-512.png', 512), ('maskable-512.png', 512)]:
+    for name, size in [('icon-192.png', 192), ('icon-512.png', 512)]:
         generate(output / name, size)

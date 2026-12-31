@@ -29,12 +29,37 @@ export function PhotoCropEditor({ image, crop, onChange }) {
   const viewportRef = useRef(null);
   const pointers = useRef(new Map());
   const current = useRef(crop);
-  current.current = crop;
+  const frame = useRef(null);
+  if (frame.current === null) current.current = crop;
+
+  function flush() {
+    if (frame.current === null) return;
+    cancelAnimationFrame(frame.current);
+    frame.current = null;
+    onChange(current.current);
+  }
 
   function commit(next) {
+    if (frame.current !== null) {
+      cancelAnimationFrame(frame.current);
+      frame.current = null;
+    }
     current.current = next;
     onChange(next);
   }
+
+  function previewMove(next) {
+    current.current = next;
+    if (frame.current !== null) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = null;
+      onChange(current.current);
+    });
+  }
+
+  useEffect(() => () => {
+    if (frame.current !== null) cancelAnimationFrame(frame.current);
+  }, []);
 
   useEffect(() => {
     const ctx = canvasRef.current.getContext('2d');
@@ -75,11 +100,12 @@ export function PhotoCropEditor({ image, crop, onChange }) {
       next = zoomCrop(image, next, next.zoom * after.distance / before.distance, anchor);
     }
     next = panCrop(image, next, (after.x - before.x) / bounds.width, (after.y - before.y) / bounds.height);
-    commit(next);
+    previewMove(next);
   }
 
   function pointerEnd(event) {
     pointers.current.delete(event.pointerId);
+    flush();
   }
 
   function keyDown(event) {

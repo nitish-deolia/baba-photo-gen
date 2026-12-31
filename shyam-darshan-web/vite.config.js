@@ -6,8 +6,7 @@ const publicFiles = [
   '/manifest.webmanifest',
   '/icons/icon.svg',
   '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/icons/maskable-512.png'
+  '/icons/icon-512.png'
 ];
 
 function offlineApp() {
