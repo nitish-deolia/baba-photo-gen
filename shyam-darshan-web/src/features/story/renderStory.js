@@ -1,5 +1,6 @@
 import content from '../../data/content.json';
 import { drawCrop, DEFAULT_CROP } from '../studio/crop.js';
+import { drawBlurredBackground } from './blurredBackground.js';
 
 export function localDate(date = new Date()) {
   return [
@@ -12,23 +13,6 @@ export function localDate(date = new Date()) {
 function hindiDate(value) {
   const [year, month, day] = (value || localDate()).split('-').map(Number);
   return `${day} ${content.render.months[month - 1]} ${year}`;
-}
-
-function coverImage(ctx, image, width, height, blur = 0) {
-  const scale = Math.max(width / image.width, height / image.height);
-  const drawnWidth = image.width * scale;
-  const drawnHeight = image.height * scale;
-  const bleed = blur * 3;
-  ctx.save();
-  if (blur) ctx.filter = `blur(${blur}px)`;
-  ctx.drawImage(
-    image,
-    (width - drawnWidth) / 2 - bleed,
-    (height - drawnHeight) / 2 - bleed,
-    drawnWidth + bleed * 2,
-    drawnHeight + bleed * 2
-  );
-  ctx.restore();
 }
 
 function drawLabel(ctx, label, text) {
@@ -60,7 +44,7 @@ export function renderStory(
   { crop = DEFAULT_CROP, overrides = {}, date = '' } = {}
 ) {
   const ctx = canvas.getContext('2d');
-  coverImage(ctx, photo, 1080, 1920, 28);
+  drawBlurredBackground(ctx, photo, 1080, 1920);
   ctx.fillStyle = 'rgba(28,18,16,.13)';
   ctx.fillRect(0, 0, 1080, 1920);
   ctx.save();
