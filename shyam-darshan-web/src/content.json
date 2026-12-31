@@ -1,0 +1,323 @@
+{
+  "brand": {
+    "name": "श्याम दर्शन",
+    "subtitle": "PHOTO STUDIO",
+    "homeLabel": "Shyam Darshan home",
+    "footer": "Made with devotion",
+    "devotionalName": "श्री श्याम माचलपुर नरेश",
+    "artLabel": "Illustration of a temple beneath a golden sun"
+  },
+  "navigation": {
+    "label": "Main navigation",
+    "home": "Home",
+    "studio": "Studio",
+    "story": "Story",
+    "install": "Install app",
+    "light": "Sunlight mode",
+    "dark": "Dark mode",
+    "themeLabel": "Dark mode",
+    "languageLabel": "Hindi language",
+    "english": "EN",
+    "hindi": "हिन्दी"
+  },
+  "home": {
+    "eyebrow": "DAILY DARSHAN",
+    "title": "A moment of",
+    "accent": "darshan.",
+    "subtitle": "Made to share.",
+    "description": "Turn today’s temple photo into a beautiful Shyam Darshan story.",
+    "open": "Open photo studio",
+    "how": "How it works",
+    "stepsLabel": "How it works",
+    "steps": [
+      {
+        "title": "Choose a photo",
+        "description": "From your device"
+      },
+      {
+        "title": "Prepare your story",
+        "description": "With Hindi text and date"
+      },
+      {
+        "title": "Share your story",
+        "description": "Ready to share"
+      }
+    ]
+  },
+  "studio": {
+    "back": "Home",
+    "eyebrow": "STEP 01 / 02",
+    "title": "Photo",
+    "accent": "studio.",
+    "description": "Choose today’s Baba or temple photo to create your story.",
+    "choose": "Choose a photo",
+    "replace": "Choose another photo",
+    "drop": "or drop an image here",
+    "formats": "JPG, PNG or WEBP · up to 15 MB",
+    "remove": "Remove",
+    "preview": "Preview story",
+    "privacy": "Your photo stays on this device.",
+    "customize": {
+      "title": "Customize chants & date",
+      "hint": "Optional. Your default chants and today’s date are used unless you edit them.",
+      "edit": "Edit",
+      "save": "Save",
+      "cancel": "Cancel",
+      "reset": "Reset to defaults",
+      "date": "Date",
+      "labels": [
+        "Top center",
+        "Top left",
+        "Top right",
+        "Lower text 1",
+        "Lower text 2",
+        "Morning chant",
+        "Date",
+        "Bottom caption"
+      ]
+    },
+    "crop": {
+      "title": "Adjust photo",
+      "hint": "Drag to reposition. Scroll or pinch to zoom. Use the slider for precise adjustments.",
+      "zoom": "Zoom",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "reset": "Reset crop",
+      "canvasLabel": "Photo crop editor. Use arrow keys to move and plus or minus to zoom."
+    }
+  },
+  "story": {
+    "back": "Photo studio",
+    "eyebrow": "STEP 02 / 02",
+    "title": "Your",
+    "accent": "story.",
+    "description": "A 1080 × 1920 devotional story, ready to share.",
+    "canvasLabel": "Generated Shyam Darshan story preview",
+    "preparing": "Preparing your story…",
+    "choose": "Choose a photo",
+    "download": "Download JPEG",
+    "share": "Share to Instagram Story",
+    "change": "Change photo",
+    "shareHint": "Choose Instagram Stories in your device’s share sheet if available."
+  },
+  "messages": {
+    "initial": "Choose a photo to continue.",
+    "format": "Please choose a JPG, PNG or WEBP image.",
+    "size": "This photo is over 15 MB. Please choose a smaller image.",
+    "decode": "That image could not be opened. Try another photo.",
+    "selected": "Photo selected. Continue to preview your story.",
+    "render": "Could not prepare this story. Please try another photo.",
+    "download": "The download could not be prepared. Please try again.",
+    "shareFallback": "Sharing is unavailable here. Your JPEG has been downloaded. Open Instagram and add it to your Story.",
+    "shareError": "Sharing could not be opened. Download the JPEG and add it to your Instagram Story."
+  },
+  "render": {
+    "months": [
+      "जनवरी",
+      "फ़रवरी",
+      "मार्च",
+      "अप्रैल",
+      "मई",
+      "जून",
+      "जुलाई",
+      "अगस्त",
+      "सितंबर",
+      "अक्टूबर",
+      "नवंबर",
+      "दिसंबर"
+    ],
+    "labels": [
+      {
+        "text": "ॐ श्री श्याम देवाय नम:",
+        "x": 540,
+        "y": 112,
+        "size": 68,
+        "fill": "#a5262e",
+        "stroke": "#fff8ed",
+        "line": 8
+      },
+      {
+        "text": "श्री माचलपुर सरकार की जय",
+        "x": 10,
+        "y": 222,
+        "size": 31,
+        "fill": "#a5262e",
+        "stroke": "#fff8ed",
+        "line": 6,
+        "align": "left"
+      },
+      {
+        "text": "श्री अलबेली सरकार की जय",
+        "x": 1070,
+        "y": 222,
+        "size": 31,
+        "fill": "#a5262e",
+        "stroke": "#fff8ed",
+        "line": 6,
+        "align": "right"
+      },
+      {
+        "text": "मेरा सर्वेश्वर",
+        "x": 772,
+        "y": 1512,
+        "size": 45,
+        "fill": "#fffaf1",
+        "stroke": "#343b72",
+        "line": 7,
+        "align": "right"
+      },
+      {
+        "text": "मेरा श्याम",
+        "x": 772,
+        "y": 1578,
+        "size": 45,
+        "fill": "#fffaf1",
+        "stroke": "#343b72",
+        "line": 7,
+        "align": "right"
+      },
+      {
+        "text": "प्रात: श्रृंगार दर्शन",
+        "x": 38,
+        "y": 1624,
+        "size": 36,
+        "fill": "#f5a13c",
+        "stroke": "#762c24",
+        "line": 7,
+        "align": "left"
+      },
+      {
+        "date": true,
+        "x": 540,
+        "y": 1758,
+        "size": 62,
+        "fill": "#b5262d",
+        "stroke": "#fff8ed",
+        "line": 8
+      },
+      {
+        "text": "श्री श्याम माचलपुर नरेश श्रृंगार दर्शन",
+        "x": 540,
+        "y": 1852,
+        "size": 49,
+        "fill": "#b5262d",
+        "stroke": "#fff8ed",
+        "line": 8
+      }
+    ]
+  },
+  "translations": {
+    "hi": {
+      "brand": {
+        "homeLabel": "श्याम दर्शन का मुख्य पृष्ठ",
+        "subtitle": "फोटो स्टूडियो",
+        "footer": "श्रद्धा से निर्मित",
+        "artLabel": "सुनहरे सूर्य के नीचे मंदिर का चित्र"
+      },
+      "navigation": {
+        "label": "मुख्य नेविगेशन",
+        "home": "मुख्य पृष्ठ",
+        "studio": "स्टूडियो",
+        "story": "स्टोरी",
+        "install": "ऐप इंस्टॉल करें",
+        "light": "दिवस मोड",
+        "dark": "डार्क मोड",
+        "themeLabel": "डार्क मोड",
+        "languageLabel": "हिंदी भाषा",
+        "english": "EN",
+        "hindi": "हिन्दी"
+      },
+      "home": {
+        "eyebrow": "दैनिक दर्शन",
+        "title": "एक पल",
+        "accent": "दर्शन का",
+        "subtitle": "साझा करने के लिए।",
+        "description": "आज की मंदिर की तस्वीर से सुंदर श्याम दर्शन स्टोरी बनाएं।",
+        "open": "फोटो स्टूडियो खोलें",
+        "how": "कैसे काम करता है",
+        "stepsLabel": "कैसे काम करता है",
+        "steps": [
+          {
+            "title": "तस्वीर चुनें",
+            "description": "अपने डिवाइस से"
+          },
+          {
+            "title": "स्टोरी तैयार करें",
+            "description": "हिंदी पाठ और तारीख के साथ"
+          },
+          {
+            "title": "स्टोरी साझा करें",
+            "description": "साझा करने के लिए तैयार"
+          }
+        ]
+      },
+      "studio": {
+        "back": "मुख्य पृष्ठ",
+        "eyebrow": "चरण 01 / 02",
+        "title": "फोटो",
+        "accent": "स्टूडियो",
+        "description": "स्टोरी बनाने के लिए आज की बाबा या मंदिर की तस्वीर चुनें।",
+        "choose": "तस्वीर चुनें",
+        "replace": "दूसरी तस्वीर चुनें",
+        "drop": "या तस्वीर यहाँ छोड़ें",
+        "formats": "JPG, PNG या WEBP · अधिकतम 15 MB",
+        "remove": "हटाएं",
+        "preview": "स्टोरी देखें",
+        "privacy": "तस्वीर आपके डिवाइस पर ही रहती है।",
+        "customize": {
+          "title": "मंत्र और तारीख बदलें",
+          "hint": "वैकल्पिक। बदलाव न करने पर मूल मंत्र और आज की तारीख उपयोग होगी।",
+          "edit": "बदलें",
+          "save": "सहेजें",
+          "cancel": "रद्द करें",
+          "reset": "मूल सेटिंग लौटाएं",
+          "date": "तारीख",
+          "labels": [
+            "ऊपर बीच",
+            "ऊपर बाएं",
+            "ऊपर दाएं",
+            "नीचे का पाठ 1",
+            "नीचे का पाठ 2",
+            "सुबह का मंत्र",
+            "तारीख",
+            "अंतिम शीर्षक"
+          ]
+        },
+        "crop": {
+          "title": "तस्वीर समायोजित करें",
+          "hint": "जगह बदलने के लिए खींचें। ज़ूम के लिए स्क्रॉल या पिंच करें। सटीक बदलाव के लिए स्लाइडर इस्तेमाल करें।",
+          "zoom": "ज़ूम",
+          "zoomIn": "ज़ूम बढ़ाएं",
+          "zoomOut": "ज़ूम घटाएं",
+          "reset": "क्रॉप रीसेट करें",
+          "canvasLabel": "तस्वीर क्रॉप संपादक। तीर कुंजियों से स्थान और प्लस या माइनस से ज़ूम बदलें।"
+        }
+      },
+      "story": {
+        "back": "फोटो स्टूडियो",
+        "eyebrow": "चरण 02 / 02",
+        "title": "आपकी",
+        "accent": "स्टोरी",
+        "description": "1080 × 1920 की भक्ति स्टोरी साझा करने के लिए तैयार।",
+        "canvasLabel": "बनी हुई श्याम दर्शन स्टोरी का पूर्वावलोकन",
+        "preparing": "स्टोरी तैयार हो रही है…",
+        "choose": "तस्वीर चुनें",
+        "download": "JPEG डाउनलोड करें",
+        "share": "Instagram Story पर साझा करें",
+        "change": "तस्वीर बदलें",
+        "shareHint": "उपलब्ध होने पर डिवाइस की शेयर सूची में Instagram Stories चुनें।"
+      },
+      "messages": {
+        "initial": "आगे बढ़ने के लिए तस्वीर चुनें।",
+        "format": "JPG, PNG या WEBP तस्वीर चुनें।",
+        "size": "तस्वीर 15 MB से बड़ी है। छोटी तस्वीर चुनें।",
+        "decode": "तस्वीर नहीं खुल सकी। दूसरी तस्वीर चुनें।",
+        "selected": "तस्वीर चुनी गई। स्टोरी देखने के लिए आगे बढ़ें।",
+        "render": "स्टोरी तैयार नहीं हो सकी। दूसरी तस्वीर चुनें।",
+        "download": "डाउनलोड तैयार नहीं हो सका। फिर कोशिश करें।",
+        "shareFallback": "यहाँ शेयर उपलब्ध नहीं है। JPEG डाउनलोड हो गई है। Instagram में इसे अपनी स्टोरी में जोड़ें।",
+        "shareError": "शेयर नहीं खुल सका। JPEG डाउनलोड करके Instagram Story में जोड़ें।"
+      }
+    }
+  }
+}

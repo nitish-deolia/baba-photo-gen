@@ -1,0 +1,67 @@
+/* A moving glint and a press ripple on shared interactive controls. */
+:where(button, .pill, .nav-links a, .back-link, .chant-editor summary) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+:where(button, .pill, .nav-links a, .back-link, .chant-editor summary)::before,
+:where(button, .pill, .nav-links a, .back-link, .chant-editor summary)::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+:where(button, .pill, .nav-links a, .back-link, .chant-editor summary)::before {
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 48px 22px at var(--water-x, 35%) var(--water-y, 10%),
+      rgba(255,255,255,.48), rgba(181,216,255,.22) 38%, transparent 78%),
+    radial-gradient(ellipse 12px 5px at 72% 18%, rgba(255,255,255,.38), transparent 75%);
+  transition: opacity .24s ease;
+}
+
+:where(button, .pill, .nav-links a, .back-link, .chant-editor summary):hover:not(:disabled)::before,
+:where(button, .pill, .nav-links a, .back-link, .chant-editor summary):focus-visible::before {
+  opacity: 1;
+}
+
+:where(button, .pill, .nav-links a, .back-link, .chant-editor summary)::after {
+  width: 90px;
+  height: 90px;
+  left: var(--water-x, 50%);
+  top: var(--water-y, 50%);
+  border: 1px solid rgba(223,239,255,.8);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.15);
+}
+
+:where(.water-ripple)::after {
+  animation: water-ripple .65s ease-out;
+}
+
+@keyframes water-ripple {
+  0% {
+    opacity: .85;
+    transform: translate(-50%, -50%) scale(.15);
+    box-shadow: 0 0 0 1px rgba(190,219,255,.4);
+  }
+  55% { opacity: .35; }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.3);
+    box-shadow: 0 0 0 7px rgba(190,219,255,0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(button, .pill, .nav-links a, .back-link, .chant-editor summary)::before,
+  :where(button, .pill, .nav-links a, .back-link, .chant-editor summary)::after {
+    transition: none;
+    animation: none;
+  }
+}

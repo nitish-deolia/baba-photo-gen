@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Shyam Darshan Photo Studio",
+  "short_name": "Shyam Darshan",
+  "description": "Create and download daily Shyam Darshan photo stories on your device.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#192233",
+  "theme_color": "#192233",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
