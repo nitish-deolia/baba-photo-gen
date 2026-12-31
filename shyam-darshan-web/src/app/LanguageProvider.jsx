@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import content from './content.json';
+import content from '../data/content.json';
 
 const LanguageContext = createContext(null);
 
@@ -24,12 +24,14 @@ export function LanguageProvider({ children }) {
   }, [language]);
 
   const translation = content.translations[language];
-  const localized = translation ? {
-    ...content,
-    ...Object.fromEntries(Object.entries(translation).map(([key, value]) => [
-      key, { ...content[key], ...value }
-    ]))
-  } : content;
+  const localized = translation
+    ? {
+        ...content,
+        ...Object.fromEntries(
+          Object.entries(translation).map(([key, value]) => [key, { ...content[key], ...value }])
+        )
+      }
+    : content;
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, content: localized }}>

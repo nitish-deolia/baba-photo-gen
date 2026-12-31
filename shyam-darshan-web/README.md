@@ -4,12 +4,17 @@ A browser based photo studio for creating daily devotional stories. Photos are p
 
 ## Development
 
+Use Node.js 22.12 or newer.
+
 ```bash
 npm ci
 npm run dev
 ```
 
 Open the local URL printed by Vite.
+
+Run `npm run format` to format JavaScript and React files, or
+`npm run format:check` to check formatting.
 
 ## Production
 
@@ -20,11 +25,27 @@ npm run preview
 
 Deploy the contents of `dist/` to a static host at the domain root using HTTPS. The service worker is enabled in production builds and caches the app, including its fonts, after the first successful online visit. Localhost also supports service workers for preview.
 
+## Cloudflare Pages
+
+Connect the GitHub repository in Cloudflare Pages using Git integration.
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Root directory | `shyam-darshan-web` |
+| Framework preset | React (Vite) |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+
+No environment variables or API keys are required. Cloudflare Pages serves the
+static build over HTTPS. The `public/_headers` file adds security headers and
+requires no Pages Functions.
+
 The interface includes Home, Studio and Story pages with animated navigation. The app respects the device’s reduced motion preference.
 
 ## Features
 
-- Select or drag and drop a JPG, PNG or WEBP photo up to 15 MB.
+- Select or drag and drop a JPG, PNG or WEBP photo up to 15 MB and 40 megapixels.
 - Create a 1080 × 1920 story with a blurred background, a central crop, Hindi devotional text and the local date.
 - Preview and download the story as a JPEG.
 - Install the app where the browser supports PWA installation.
@@ -33,16 +54,20 @@ The interface includes Home, Studio and Story pages with animated navigation. Th
 
 ## Structure
 
-- `src/main.jsx` contains the React pages and photo workflow.
-- `src/DarshanArtwork.jsx` contains the temple illustration and lotus mark.
-- `src/content.json` contains interface text, Hindi months and story labels.
-- `src/pages.jsx` contains the page layouts.
-- `src/ThemeToggle.jsx` handles the theme preference.
-- `src/renderStory.js` draws the story on a canvas.
-- `src/styles.css` contains the responsive styling.
-- `src/service-worker.js` handles offline access.
-- `vite.config.js` generates the production service worker and its asset cache.
-- `public/` contains the manifest and app icons.
-- `scripts/generate_icons.py` regenerates the PNG icons.
+| Path | Responsibility |
+| --- | --- |
+| `src/main.jsx` | React entry point and service worker registration |
+| `src/app/` | Application shell, language context and navigation |
+| `src/components/` | Shared layout, switches and artwork |
+| `src/features/home/` | Home page |
+| `src/features/studio/` | Photo validation, crop controls and text editing |
+| `src/features/story/` | Canvas rendering, preview and export |
+| `src/hooks/` | Shared button effects |
+| `src/data/content.json` | Interface text, translations and story labels |
+| `src/styles/` | Responsive styles and button effects |
+| `src/service-worker.js` | Offline caching |
+| `vite.config.js` | Production build and service worker generation |
+| `public/` | Manifest, icons and Cloudflare security headers |
+| `scripts/generate_icons.py` | PNG icon generation |
 
 The app has no backend or access code protection. Photos remain on the device and are not stored by the app. The original reference image has not been supplied, so the layout remains an approximation.

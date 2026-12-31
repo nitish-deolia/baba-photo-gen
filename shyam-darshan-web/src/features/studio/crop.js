@@ -2,7 +2,7 @@ export const CROP_WIDTH = 1080;
 export const CROP_HEIGHT = 1440;
 export const MIN_ZOOM = 1;
 export const MAX_ZOOM = 4;
-export const DEFAULT_CROP = { zoom: 1, x: .5, y: .5 };
+export const DEFAULT_CROP = { zoom: 1, x: 0.5, y: 0.5 };
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
@@ -31,7 +31,7 @@ export function panCrop(image, crop, dx, dy) {
   return fromPlacement(placement);
 }
 
-export function zoomCrop(image, crop, zoom, anchor = { x: .5, y: .5 }) {
+export function zoomCrop(image, crop, zoom, anchor = { x: 0.5, y: 0.5 }) {
   const before = cropPlacement(image, crop);
   const nextZoom = clamp(zoom, MIN_ZOOM, MAX_ZOOM);
   const ratio = nextZoom / before.zoom;
@@ -40,7 +40,9 @@ export function zoomCrop(image, crop, zoom, anchor = { x: .5, y: .5 }) {
   const anchorX = anchor.x * CROP_WIDTH;
   const anchorY = anchor.y * CROP_HEIGHT;
   return fromPlacement({
-    width, height, zoom: nextZoom,
+    width,
+    height,
+    zoom: nextZoom,
     left: clamp(anchorX - (anchorX - before.left) * ratio, CROP_WIDTH - width, 0),
     top: clamp(anchorY - (anchorY - before.top) * ratio, CROP_HEIGHT - height, 0)
   });

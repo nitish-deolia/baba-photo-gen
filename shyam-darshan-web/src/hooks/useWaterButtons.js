@@ -38,10 +38,13 @@ export function useWaterButtons() {
       control.classList.remove('water-ripple');
       void control.offsetWidth;
       control.classList.add('water-ripple');
-      timers.set(control, setTimeout(() => {
-        control.classList.remove('water-ripple');
-        timers.delete(control);
-      }, 700));
+      timers.set(
+        control,
+        setTimeout(() => {
+          control.classList.remove('water-ripple');
+          timers.delete(control);
+        }, 700)
+      );
     }
 
     function press(event) {
