@@ -11,6 +11,13 @@ function saveFile(file) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+function isAppleMobile() {
+  return (
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  );
+}
+
 export function useStoryExport({
   page,
   photo,
@@ -24,9 +31,15 @@ export function useStoryExport({
 }) {
   const canvasRef = useRef(null);
   const [file, setFile] = useState(null);
+  const [photoShareFailed, setPhotoShareFailed] = useState(false);
+  const appleMobile = isAppleMobile();
+  const canSaveToPhotos = Boolean(
+    appleMobile && file && navigator.share && navigator.canShare?.({ files: [file] })
+  );
 
   useEffect(() => {
     setFile(null);
+    setPhotoShareFailed(false);
     if (!photo || page !== 'story') return;
     let cancelled = false;
 
@@ -59,7 +72,26 @@ export function useStoryExport({
     };
   }, [page, photo, crop, overrides, sizes, hidden, extra, date, setMessage]);
 
-  function download() {
+  async function download() {
+    if (!file) return;
+    setMessage('');
+    setPhotoShareFailed(false);
+    if (!canSaveToPhotos) {
+      saveFile(file);
+      if (appleMobile) setMessage('photoSaveFallback');
+      return;
+    }
+    try {
+      await navigator.share({ files: [file] });
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        setPhotoShareFailed(true);
+        setMessage('photoSaveError');
+      }
+    }
+  }
+
+  function downloadFile() {
     if (file) saveFile(file);
   }
 
@@ -77,5 +109,13 @@ export function useStoryExport({
     }
   }
 
-  return { canvasRef, ready: Boolean(file), download, share };
+  return {
+    canvasRef,
+    ready: Boolean(file),
+    download,
+    downloadFile,
+    share,
+    canSaveToPhotos,
+    photoShareFailed
+  };
 }

@@ -100,6 +100,8 @@
     "preparing": "Preparing your story…",
     "choose": "Choose a photo",
     "download": "Download JPEG",
+    "saveToPhotos": "Save to Photos",
+    "photoSaveHint": "To save to Photos, tap Save to Photos and choose Save Image in the share sheet.",
     "share": "Share to Instagram Story",
     "change": "Change photo",
     "shareHint": "Choose Instagram Stories in your device’s share sheet if available."
@@ -113,6 +115,8 @@
     "render": "Could not prepare this story. Please try another photo.",
     "shareFallback": "Sharing is unavailable here. Your JPEG has been downloaded. Open Instagram and add it to your Story.",
     "shareError": "Sharing could not be opened. Download the JPEG and add it to your Instagram Story.",
+    "photoSaveFallback": "The JPEG was downloaded. In Files, open it, tap Share and choose Save Image if available.",
+    "photoSaveError": "The share sheet could not be opened. Download the JPEG and use Share in Files to save it to Photos.",
     "dimensions": "This image is too large to process. Use an image under 40 megapixels and 12,000 px per side."
   },
   "render": {
@@ -328,6 +332,8 @@
         "preparing": "स्टोरी तैयार हो रही है…",
         "choose": "तस्वीर चुनें",
         "download": "JPEG डाउनलोड करें",
+        "saveToPhotos": "Photos में सहेजें",
+        "photoSaveHint": "Photos में सहेजने के लिए बटन दबाएं और शेयर सूची में Save Image चुनें।",
         "share": "Instagram Story पर साझा करें",
         "change": "तस्वीर बदलें",
         "shareHint": "उपलब्ध होने पर डिवाइस की शेयर सूची में Instagram Stories चुनें।"
@@ -341,6 +347,8 @@
         "render": "स्टोरी तैयार नहीं हो सकी। दूसरी तस्वीर चुनें।",
         "shareFallback": "यहाँ शेयर उपलब्ध नहीं है। JPEG डाउनलोड हो गई है। Instagram में इसे अपनी स्टोरी में जोड़ें।",
         "shareError": "शेयर नहीं खुल सका। JPEG डाउनलोड करके Instagram Story में जोड़ें।",
+        "photoSaveFallback": "JPEG डाउनलोड हो गई है। Files में खोलें, Share दबाएं और उपलब्ध होने पर Save Image चुनें।",
+        "photoSaveError": "शेयर सूची नहीं खुल सकी। JPEG डाउनलोड करें और Files में Share से Photos में सहेजें।",
         "dimensions": "यह तस्वीर बहुत बड़ी है। 40 मेगापिक्सल और प्रति तरफ 12,000 पिक्सल से छोटी तस्वीर चुनें।"
       }
     }

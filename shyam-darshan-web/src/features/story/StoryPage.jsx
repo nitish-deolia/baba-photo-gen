@@ -3,7 +3,17 @@ import { useLanguage } from '../../app/LanguageProvider.jsx';
 import { PageHeading } from '../../components/layout/PageHeading.jsx';
 import { StoryAction } from './StoryAction.jsx';
 
-export function StoryPage({ photo, ready, canvasRef, download, share, message }) {
+export function StoryPage({
+  photo,
+  ready,
+  canvasRef,
+  download,
+  downloadFile,
+  share,
+  canSaveToPhotos,
+  photoShareFailed,
+  message
+}) {
   const { content } = useLanguage();
   const text = content.story;
   return (
@@ -38,16 +48,22 @@ export function StoryPage({ photo, ready, canvasRef, download, share, message })
             />
             <StoryAction
               icon="download"
-              label={text.download}
+              label={canSaveToPhotos ? text.saveToPhotos : text.download}
               onClick={download}
               disabled={!ready}
             />
             <StoryAction icon="change" label={text.change} href="#studio" />
           </div>
+          {canSaveToPhotos && <p className="privacy-note">{text.photoSaveHint}</p>}
           <p className="privacy-note">{text.shareHint}</p>
           <p className="status" role="status">
             {message}
           </p>
+          {photoShareFailed && (
+            <button className="pill compact" type="button" onClick={downloadFile}>
+              {text.download}
+            </button>
+          )}
         </>
       ) : (
         <div className="actions flow-actions">
