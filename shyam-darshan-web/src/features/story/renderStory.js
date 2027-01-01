@@ -132,9 +132,9 @@ function drawLabel(ctx, label, text, requestedSize) {
   ctx.lineWidth = label.line * (size / label.size);
   if (label.date) dateOrnaments(ctx, label, text);
   ctx.strokeStyle = label.stroke;
-  ctx.shadowColor = 'rgba(39, 13, 18, .36)';
-  ctx.shadowBlur = 3;
-  ctx.shadowOffsetY = 1;
+  ctx.shadowColor = label.date ? 'rgba(255, 255, 255, .65)' : 'rgba(39, 13, 18, .36)';
+  ctx.shadowBlur = label.date ? 7 * (size / label.size) : 3;
+  ctx.shadowOffsetY = label.date ? 0 : 1;
   ctx.strokeText(text, label.x, label.y);
   ctx.shadowColor = 'transparent';
   ctx.fillStyle = label.fill;
