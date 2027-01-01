@@ -67,12 +67,18 @@
         "Top center",
         "Top left",
         "Top right",
-        "Lower text 1",
-        "Lower text 2",
+        "Lower-right chant",
         "Morning chant",
         "Date",
         "Bottom caption"
-      ]
+      ],
+      "show": "Show",
+      "fontSize": "Font size",
+      "fitHint": "Text automatically fits its available space.",
+      "extraTitle": "Add an optional chant",
+      "extraHint": "Enable this to reserve a line above the date.",
+      "extraPlaceholder": "Enter a new chant",
+      "extraLabel": "New chant"
     },
     "crop": {
       "title": "Adjust photo",
@@ -126,83 +132,98 @@
     ],
     "labels": [
       {
-        "text": "ॐ श्री श्याम देवाय नम:",
+        "text": "ॐ श्री श्याम देवाय नमः",
         "x": 540,
-        "y": 112,
-        "size": 68,
-        "fill": "#a5262e",
-        "stroke": "#fff8ed",
-        "line": 8
+        "y": 100,
+        "size": 118,
+        "fill": "#f20d2d",
+        "stroke": "#fffdf5",
+        "line": 11,
+        "maxWidth": 1048,
+        "maxSize": 126
       },
       {
         "text": "श्री माचलपुर सरकार की जय",
-        "x": 10,
-        "y": 222,
-        "size": 31,
-        "fill": "#a5262e",
-        "stroke": "#fff8ed",
-        "line": 6,
+        "x": 14,
+        "y": 216,
+        "size": 32,
+        "fill": "#f20d2d",
+        "stroke": "#fffdf5",
+        "line": 5,
+        "maxWidth": 510,
+        "maxSize": 42,
         "align": "left"
       },
       {
         "text": "श्री अलबेली सरकार की जय",
-        "x": 1070,
-        "y": 222,
-        "size": 31,
-        "fill": "#a5262e",
-        "stroke": "#fff8ed",
-        "line": 6,
+        "x": 1066,
+        "y": 216,
+        "size": 32,
+        "fill": "#f20d2d",
+        "stroke": "#fffdf5",
+        "line": 5,
+        "maxWidth": 510,
+        "maxSize": 42,
         "align": "right"
       },
       {
-        "text": "मेरा सर्वेश्वर",
-        "x": 772,
-        "y": 1512,
-        "size": 45,
-        "fill": "#fffaf1",
-        "stroke": "#343b72",
-        "line": 7,
-        "align": "right"
+        "text": "मेरा सर्वेश्वर मेरा श्याम",
+        "x": 1042,
+        "y": 1630,
+        "size": 48,
+        "fill": "#fffdf5",
+        "stroke": "#5923d7",
+        "line": 9,
+        "align": "right",
+        "maxWidth": 480,
+        "maxSize": 58
       },
       {
-        "text": "मेरा श्याम",
-        "x": 772,
-        "y": 1578,
-        "size": 45,
-        "fill": "#fffaf1",
-        "stroke": "#343b72",
-        "line": 7,
-        "align": "right"
-      },
-      {
-        "text": "प्रात: श्रृंगार दर्शन",
+        "text": "प्रातः श्रृंगार दर्शन",
         "x": 38,
-        "y": 1624,
-        "size": 36,
-        "fill": "#f5a13c",
-        "stroke": "#762c24",
-        "line": 7,
+        "y": 1630,
+        "size": 43,
+        "fill": "#ffc33e",
+        "stroke": "#8c2728",
+        "line": 8,
+        "maxWidth": 500,
+        "maxSize": 56,
         "align": "left"
       },
       {
         "date": true,
         "x": 540,
         "y": 1758,
-        "size": 62,
-        "fill": "#b5262d",
-        "stroke": "#fff8ed",
-        "line": 8
+        "size": 72,
+        "fill": "#f20d2d",
+        "stroke": "#fffdf5",
+        "line": 10,
+        "maxWidth": 920,
+        "maxSize": 84
       },
       {
         "text": "श्री श्याम माचलपुर नरेश श्रृंगार दर्शन",
         "x": 540,
-        "y": 1852,
-        "size": 49,
-        "fill": "#b5262d",
-        "stroke": "#fff8ed",
-        "line": 8
+        "y": 1850,
+        "size": 65,
+        "fill": "#f20d2d",
+        "stroke": "#fffdf5",
+        "line": 10,
+        "maxWidth": 1048,
+        "maxSize": 76,
+        "footer": true
       }
-    ]
+    ],
+    "extraChant": {
+      "size": 44,
+      "maxSize": 52,
+      "maxWidth": 1000,
+      "x": 540,
+      "y": 1718,
+      "fill": "#fffdf5",
+      "stroke": "#8c2728",
+      "line": 7
+    }
   },
   "translations": {
     "hi": {
@@ -272,12 +293,18 @@
             "ऊपर बीच",
             "ऊपर बाएं",
             "ऊपर दाएं",
-            "नीचे का पाठ 1",
-            "नीचे का पाठ 2",
+            "नीचे दाईं ओर का मंत्र",
             "सुबह का मंत्र",
             "तारीख",
             "अंतिम शीर्षक"
-          ]
+          ],
+          "show": "दिखाएं",
+          "fontSize": "फ़ॉन्ट का आकार",
+          "fitHint": "पाठ उपलब्ध जगह के अनुसार अपने आप छोटा होगा।",
+          "extraTitle": "वैकल्पिक मंत्र जोड़ें",
+          "extraHint": "तारीख के ऊपर एक पंक्ति जोड़ने के लिए चुनें।",
+          "extraPlaceholder": "नया मंत्र लिखें",
+          "extraLabel": "नया मंत्र"
         },
         "crop": {
           "title": "तस्वीर समायोजित करें",

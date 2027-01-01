@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useLanguage } from '../../app/LanguageProvider.jsx';
 import { pages } from '../../app/usePageNavigation.js';
-import { LotusMark } from '../art/DarshanArtwork.jsx';
 import { LanguageToggle } from '../ui/LanguageToggle.jsx';
 import { ThemeToggle } from '../ui/ThemeToggle.jsx';
 
@@ -41,7 +40,7 @@ export function SiteHeader({ page }) {
     <header className="topbar">
       <a className="wordmark" href="#home" aria-label={content.brand.homeLabel}>
         <span className="brand-icon">
-          <LotusMark />
+          <img src="/icons/brand-mark.png" alt="" width="192" height="192" />
         </span>
         <span>
           <strong>{content.brand.name}</strong>

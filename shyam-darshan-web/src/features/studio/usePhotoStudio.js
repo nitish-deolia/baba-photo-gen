@@ -9,6 +9,13 @@ export function usePhotoStudio() {
   const [photo, setPhoto] = useState(null);
   const [crop, setCrop] = useState(DEFAULT_CROP);
   const [overrides, setOverrides] = useState({});
+  const [sizes, setSizes] = useState({});
+  const [hidden, setHidden] = useState({});
+  const [extra, setExtra] = useState({
+    enabled: false,
+    text: '',
+    size: content.render.extraChant.size
+  });
   const [date, setDate] = useState('');
   const [message, setMessage] = useState('initial');
   const request = useRef(0);
@@ -50,13 +57,21 @@ export function usePhotoStudio() {
     setMessage('initial');
   }
 
-  function saveLabel(index, value) {
+  function saveLabel(index, value, size) {
     if (content.render.labels[index].date) setDate(value);
     else setOverrides((previous) => ({ ...previous, [index]: value.slice(0, 160) }));
+    setSizes((previous) => ({ ...previous, [index]: size }));
+  }
+
+  function setLabelVisible(index, visible) {
+    setHidden((previous) => ({ ...previous, [index]: !visible }));
   }
 
   function resetLabels() {
     setOverrides({});
+    setSizes({});
+    setHidden({});
+    setExtra({ enabled: false, text: '', size: content.render.extraChant.size });
     setDate('');
   }
 
@@ -65,6 +80,11 @@ export function usePhotoStudio() {
     crop,
     setCrop,
     overrides,
+    sizes,
+    hidden,
+    extra,
+    setExtra,
+    setLabelVisible,
     date,
     message,
     setMessage,

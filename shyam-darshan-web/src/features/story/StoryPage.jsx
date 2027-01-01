@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLanguage } from '../../app/LanguageProvider.jsx';
 import { PageHeading } from '../../components/layout/PageHeading.jsx';
+import { StoryAction } from './StoryAction.jsx';
 
 export function StoryPage({ photo, ready, canvasRef, download, share, message }) {
   const { content } = useLanguage();
@@ -27,16 +28,21 @@ export function StoryPage({ photo, ready, canvasRef, download, share, message })
               aria-label={text.canvasLabel}
             />
           </div>
-          <div className="actions flow-actions">
-            <button className="pill primary" disabled={!ready} onClick={share}>
-              {text.share}
-            </button>
-            <button className="pill" disabled={!ready} onClick={download}>
-              {text.download}
-            </button>
-            <a className="pill" href="#studio">
-              {text.change}
-            </a>
+          <div className="actions flow-actions story-actions">
+            <StoryAction
+              icon="instagram"
+              label={text.share}
+              onClick={share}
+              disabled={!ready}
+              primary
+            />
+            <StoryAction
+              icon="download"
+              label={text.download}
+              onClick={download}
+              disabled={!ready}
+            />
+            <StoryAction icon="change" label={text.change} href="#studio" />
           </div>
           <p className="privacy-note">{text.shareHint}</p>
           <p className="status" role="status">

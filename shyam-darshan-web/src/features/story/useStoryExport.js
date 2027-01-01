@@ -11,7 +11,17 @@ function saveFile(file) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function useStoryExport({ page, photo, crop, overrides, date, setMessage }) {
+export function useStoryExport({
+  page,
+  photo,
+  crop,
+  overrides,
+  sizes,
+  hidden,
+  extra,
+  date,
+  setMessage
+}) {
   const canvasRef = useRef(null);
   const [file, setFile] = useState(null);
 
@@ -22,10 +32,10 @@ export function useStoryExport({ page, photo, crop, overrides, date, setMessage 
 
     async function draw() {
       try {
-        await document.fonts.load('700 45px "Noto Sans Devanagari"', content.render.labels[0].text);
+        await document.fonts.load('900 48px "Noto Sans Devanagari"', content.render.labels[0].text);
         if (cancelled || !canvasRef.current) return;
         const canvas = canvasRef.current;
-        renderStory(canvas, photo.image, { crop, overrides, date });
+        renderStory(canvas, photo.image, { crop, overrides, sizes, hidden, extra, date });
         canvas.toBlob(
           (blob) => {
             if (cancelled) return;
@@ -47,7 +57,7 @@ export function useStoryExport({ page, photo, crop, overrides, date, setMessage 
     return () => {
       cancelled = true;
     };
-  }, [page, photo, crop, overrides, date, setMessage]);
+  }, [page, photo, crop, overrides, sizes, hidden, extra, date, setMessage]);
 
   function download() {
     if (file) saveFile(file);

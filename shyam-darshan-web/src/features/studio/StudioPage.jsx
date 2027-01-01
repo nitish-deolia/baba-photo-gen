@@ -42,7 +42,14 @@ export function StudioPage({ photo, message, loadFile, removePhoto, prepareStory
           }}
         />
         <span className="upload-symbol" aria-hidden="true">
-          ＋
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" focusable="false">
+            <path
+              d="M12 5v14M5 12h14"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
         </span>
         <strong>{photo ? text.replace : text.choose}</strong>
         <span>{text.drop}</span>
@@ -62,6 +69,11 @@ export function StudioPage({ photo, message, loadFile, removePhoto, prepareStory
       )}
       <ChantEditor
         overrides={editor.overrides}
+        sizes={editor.sizes}
+        hidden={editor.hidden}
+        extra={editor.extra}
+        onExtraChange={editor.setExtra}
+        onVisibilityChange={editor.setLabelVisible}
         date={editor.date}
         onSave={editor.saveLabel}
         onReset={editor.resetLabels}

@@ -68,6 +68,7 @@ The interface includes Home, Studio and Story pages with animated navigation. Th
 | `src/service-worker.js` | Offline caching |
 | `vite.config.js` | Production build and service worker generation |
 | `public/` | Manifest, icons and Cloudflare security headers |
-| `scripts/generate_icons.py` | PNG icon generation |
+| `assets/branding/shyam-logo.jpg` | Source photo for the brand icons |
+| `scripts/generate_icons.py` | Regenerate PNG icons on macOS with `sips` |
 
 The app has no backend or access code protection. Photos remain on the device and are not stored by the app. The original reference image has not been supplied, so the layout remains an approximation.

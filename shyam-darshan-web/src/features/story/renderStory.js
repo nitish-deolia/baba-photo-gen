@@ -15,18 +15,57 @@ function hindiDate(value) {
   return `${day} ${content.render.months[month - 1]} ${year}`;
 }
 
-function drawLabel(ctx, label, text) {
+function fitLabel(ctx, label, text, requestedSize) {
+  let size = Math.min(requestedSize || label.size, label.maxSize || label.size);
+  ctx.font = `900 ${size}px "Noto Sans Devanagari", sans-serif`;
+  const measured = ctx.measureText(text).width;
+  if (measured > label.maxWidth) size *= label.maxWidth / measured;
+  ctx.font = `900 ${size}px "Noto Sans Devanagari", sans-serif`;
+  return size;
+}
+
+function dateOrnaments(ctx, label, text) {
+  const halfText = ctx.measureText(text).width / 2;
+  const inner = halfText + 28;
+  const outer = Math.min(inner + 112, 510);
+  if (outer - inner < 32) return;
+  ctx.strokeStyle = '#ffd982';
+  ctx.fillStyle = '#ffd982';
+  ctx.lineWidth = 3;
+  for (const direction of [-1, 1]) {
+    const x = label.x + direction * outer;
+    const y = label.y;
+    ctx.beginPath();
+    ctx.moveTo(label.x + direction * inner, y);
+    ctx.lineTo(x - direction * 9, y);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x, y - 7);
+    ctx.lineTo(x + 7, y);
+    ctx.lineTo(x, y + 7);
+    ctx.lineTo(x - 7, y);
+    ctx.closePath();
+    ctx.fill();
+  }
+}
+
+function drawLabel(ctx, label, text, requestedSize) {
   ctx.save();
-  ctx.font = `700 ${label.size}px "Noto Sans Devanagari", sans-serif`;
+  const size = fitLabel(ctx, label, text, requestedSize);
   ctx.textAlign = label.align || 'center';
   ctx.textBaseline = 'middle';
   ctx.lineJoin = 'round';
   ctx.strokeStyle = label.stroke;
-  ctx.lineWidth = label.line;
-  const maxWidth = label.align === 'left' || label.align === 'right' ? 530 : 1040;
-  ctx.strokeText(text, label.x, label.y, maxWidth);
+  ctx.lineWidth = label.line * (size / label.size);
+  if (label.date) dateOrnaments(ctx, label, text);
+  ctx.strokeStyle = label.stroke;
+  ctx.shadowColor = 'rgba(39, 13, 18, .36)';
+  ctx.shadowBlur = 3;
+  ctx.shadowOffsetY = 1;
+  ctx.strokeText(text, label.x, label.y);
+  ctx.shadowColor = 'transparent';
   ctx.fillStyle = label.fill;
-  ctx.fillText(text, label.x, label.y, maxWidth);
+  ctx.fillText(text, label.x, label.y);
   ctx.restore();
 }
 
@@ -41,7 +80,7 @@ function shade(ctx, startY, endY, opacity) {
 export function renderStory(
   canvas,
   photo,
-  { crop = DEFAULT_CROP, overrides = {}, date = '' } = {}
+  { crop = DEFAULT_CROP, overrides = {}, sizes = {}, hidden = {}, extra, date = '' } = {}
 ) {
   const ctx = canvas.getContext('2d');
   drawBlurredBackground(ctx, photo, 1080, 1920);
@@ -53,8 +92,16 @@ export function renderStory(
   ctx.restore();
   shade(ctx, 430, 240, 0.26);
   shade(ctx, 1440, 1680, 0.36);
-  content.render.labels.forEach((label, index) => {
+  if (extra?.enabled && extra.text.trim()) {
+    drawLabel(ctx, content.render.extraChant, extra.text.trim(), extra.size);
+  }
+  content.render.labels.forEach((original, index) => {
+    if (hidden[index]) return;
+    // Reserve a third footer line only when the optional chant is enabled.
+    let label = original;
+    if (extra?.enabled && original.date) label = { ...original, y: 1790, maxSize: 62 };
+    if (extra?.enabled && original.footer) label = { ...original, y: 1860, maxSize: 54 };
     const text = label.date ? hindiDate(date) : (overrides[index] ?? label.text);
-    if (text) drawLabel(ctx, label, text);
+    if (text) drawLabel(ctx, label, text, sizes[index] || label.size);
   });
 }

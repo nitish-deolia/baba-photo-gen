@@ -88,17 +88,3 @@ export function DarshanArtwork() {
     </svg>
   );
 }
-
-export function LotusMark() {
-  return (
-    <svg viewBox="0 0 40 40" aria-hidden="true" className="lotus-mark">
-      <path
-        d="M20 31 C8 29 5 22 5 15 C13 16 18 20 20 28 C22 20 27 16 35 15 C35 22 32 29 20 31Z M20 27 C12 19 15 11 20 5 C25 11 28 19 20 27Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}

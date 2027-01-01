@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 
 const publicFiles = [
   '/manifest.webmanifest',
-  '/icons/icon.svg',
+  '/icons/favicon.png',
+  '/icons/brand-mark.png',
+  '/icons/apple-touch-icon.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png'
 ];
