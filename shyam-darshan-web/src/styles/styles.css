@@ -447,9 +447,12 @@ h1 em { color: var(--accent); font-weight: 400; }
 .chant-heading > div { min-width: 0; overflow-wrap: anywhere; }
 .chant-heading strong, .chant-heading small { display: block; }
 .chant-heading small { color: var(--muted); font-size: 14px; }
-.chant-form { margin-top: 10px; }
+.chant-form { margin-top: 10px; min-width: 0; }
 .chant-form input:not([type="range"]) {
+  display: block;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   min-height: 44px;
   padding: 10px 12px;
   border: 1px solid var(--line);
@@ -457,6 +460,15 @@ h1 em { color: var(--accent); font-weight: 400; }
   background: var(--surface);
   color: var(--text);
   font: inherit;
+}
+.chant-form input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.chant-form input[type="date"]::-webkit-date-and-time-value {
+  min-width: 0;
+  margin: 0;
+  text-align: left;
 }
 .chant-check {
   display: flex;
