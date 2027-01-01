@@ -38,8 +38,10 @@ def main():
         width, height = [int(line.split(':')[-1]) for line in dimensions.splitlines()[1:3]]
         crop = int(min(width, height) * 0.59)
         mark = directory / 'mark.jpg'
-        sips('-c', crop, crop, '--cropOffset', int((height - crop) / 2 - height * 0.025),
-             int((width - crop) / 2), SOURCE, '--out', mark)
+        # Center the face in the circular header mark.
+        top = max(0, min(height - crop, round(height * 0.51 - crop / 2)))
+        left = round((width - crop) / 2)
+        sips('-c', crop, crop, '--cropOffset', top, left, SOURCE, '--out', mark)
         for name, size, source in [
             ('favicon.png', 64, mark),
             ('brand-mark.png', 192, mark),
