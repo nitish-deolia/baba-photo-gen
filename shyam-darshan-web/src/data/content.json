@@ -176,7 +176,8 @@
         "line": 9,
         "align": "right",
         "maxWidth": 480,
-        "maxSize": 58
+        "maxSize": 58,
+        "decorative": "ruby"
       },
       {
         "text": "प्रातः श्रृंगार दर्शन",
@@ -188,7 +189,8 @@
         "line": 8,
         "maxWidth": 500,
         "maxSize": 56,
-        "align": "left"
+        "align": "left",
+        "decorative": "saffron"
       },
       {
         "date": true,

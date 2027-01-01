@@ -49,9 +49,82 @@ function dateOrnaments(ctx, label, text) {
   }
 }
 
+function drawDecorativeLabel(ctx, label, text, size) {
+  ctx.save();
+  ctx.translate(label.x, label.y);
+  ctx.transform(1, 0, -0.12, 1, 0, 0);
+  ctx.textAlign = label.align || 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  const metrics = ctx.measureText(text);
+  const left = label.align === 'right' ? -metrics.width : 0;
+  const top = -metrics.actualBoundingBoxAscent;
+  const scale = size / 48;
+
+  // Small leaf-shaped accents echo the flourishes above the reference lettering.
+  for (const fraction of [0.16, 0.62]) {
+    const x = left + metrics.width * fraction;
+    ctx.beginPath();
+    ctx.moveTo(x, top + 3 * scale);
+    ctx.bezierCurveTo(
+      x - 4 * scale,
+      top - 7 * scale,
+      x - 13 * scale,
+      top - 12 * scale,
+      x - 19 * scale,
+      top - 12 * scale
+    );
+    ctx.bezierCurveTo(
+      x - 13 * scale,
+      top - 3 * scale,
+      x - 6 * scale,
+      top + 2 * scale,
+      x,
+      top + 3 * scale
+    );
+    ctx.closePath();
+    ctx.strokeStyle = '#fffdf5';
+    ctx.lineWidth = 5 * scale;
+    ctx.stroke();
+    ctx.fillStyle = '#388437';
+    ctx.fill();
+  }
+
+  const color = ctx.createLinearGradient(left, top, left + metrics.width, top + size);
+  const stops =
+    label.decorative === 'ruby'
+      ? [
+          [0, '#b90026'],
+          [0.48, '#d3132d'],
+          [0.56, '#e9a51a'],
+          [1, '#b57500']
+        ]
+      : [
+          [0, '#e69a14'],
+          [0.48, '#cf3030'],
+          [1, '#a91b74']
+        ];
+  for (const [offset, value] of stops) color.addColorStop(offset, value);
+  ctx.strokeStyle = '#fffdf5';
+  ctx.lineWidth = 8 * scale;
+  ctx.shadowColor = 'rgba(54, 19, 16, .5)';
+  ctx.shadowBlur = 3 * scale;
+  ctx.shadowOffsetY = 2 * scale;
+  ctx.strokeText(text, 0, 0);
+  ctx.shadowColor = 'transparent';
+  ctx.fillStyle = color;
+  ctx.fillText(text, 0, 0);
+  ctx.restore();
+}
+
 function drawLabel(ctx, label, text, requestedSize) {
   ctx.save();
   const size = fitLabel(ctx, label, text, requestedSize);
+  if (label.decorative) {
+    drawDecorativeLabel(ctx, label, text, size);
+    ctx.restore();
+    return;
+  }
   ctx.textAlign = label.align || 'center';
   ctx.textBaseline = 'middle';
   ctx.lineJoin = 'round';
