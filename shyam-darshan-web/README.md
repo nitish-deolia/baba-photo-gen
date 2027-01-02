@@ -46,11 +46,11 @@ The interface includes Home, Studio and Story pages with animated navigation. Th
 ## Features
 
 - Select or drag and drop a JPG, PNG or WEBP photo up to 15 MB and 40 megapixels.
-- Create a 1080 × 1920 story with a blurred background, a central crop, Hindi devotional text and the local date.
-- Preview and download the story as a JPEG.
+- Create a 9:16 story with a blurred background, a central crop, Hindi devotional text and the local date. The export uses the source resolution where possible, up to 2160 × 3840.
+- Preview and download the story as a lossless PNG.
 - Install the app where the browser supports PWA installation.
 - Switch between light and dark themes. The choice is saved on the device.
-- Share the generated JPEG through the device share sheet. Select Instagram Stories if offered. Browsers without file sharing download the JPEG for manual upload.
+- Share the generated PNG through the device share sheet. Select Instagram Stories if offered. Browsers without file sharing download the PNG for manual upload.
 
 ## Structure
 

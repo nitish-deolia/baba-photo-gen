@@ -54,6 +54,8 @@ export function drawCrop(ctx, image, crop = DEFAULT_CROP) {
   ctx.beginPath();
   ctx.rect(0, 0, CROP_WIDTH, CROP_HEIGHT);
   ctx.clip();
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(image, left, top, width, height);
   ctx.restore();
 }

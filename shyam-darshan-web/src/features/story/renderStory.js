@@ -1,6 +1,7 @@
 import content from '../../data/content.json';
 import { drawCrop, DEFAULT_CROP } from '../studio/crop.js';
 import { drawBlurredBackground } from './blurredBackground.js';
+import { storyExportSize } from './exportSize.js';
 
 export function localDate(date = new Date()) {
   return [
@@ -155,16 +156,20 @@ export function renderStory(
   photo,
   { crop = DEFAULT_CROP, overrides = {}, sizes = {}, hidden = {}, extra, date = '' } = {}
 ) {
+  const output = storyExportSize(photo, crop);
+  canvas.width = output.width;
+  canvas.height = output.height;
   const ctx = canvas.getContext('2d');
+  ctx.scale(output.width / 1080, output.height / 1920);
   drawBlurredBackground(ctx, photo, 1080, 1920);
   ctx.fillStyle = 'rgba(28,18,16,.13)';
   ctx.fillRect(0, 0, 1080, 1920);
+  shade(ctx, 430, 240, 0.26);
+  shade(ctx, 1440, 1680, 0.36);
   ctx.save();
   ctx.translate(0, 240);
   drawCrop(ctx, photo, crop);
   ctx.restore();
-  shade(ctx, 430, 240, 0.26);
-  shade(ctx, 1440, 1680, 0.36);
   if (extra?.enabled && extra.text.trim()) {
     drawLabel(ctx, content.render.extraChant, extra.text.trim(), extra.size);
   }

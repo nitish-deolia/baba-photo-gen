@@ -56,10 +56,9 @@ export function useStoryExport({
               setMessage('render');
               return;
             }
-            setFile(new File([blob], `shyam-darshan-${localDate()}.jpg`, { type: 'image/jpeg' }));
+            setFile(new File([blob], `shyam-darshan-${localDate()}.png`, { type: 'image/png' }));
           },
-          'image/jpeg',
-          0.94
+          'image/png'
         );
       } catch {
         if (!cancelled) setMessage('render');
